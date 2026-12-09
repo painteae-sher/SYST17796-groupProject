@@ -3,9 +3,11 @@
  * Students can modify and extend to implement their game.
  * Add your name as an author and the date!
  */
-package ca.sheridancollege.project;
+package ca.sheridancollege.java.game;
 
 import java.util.ArrayList;
+
+import ca.sheridancollege.java.models.Player;
 
 /**
  * The class that models your game. You should create a more specific child of this class and instantiate the methods
