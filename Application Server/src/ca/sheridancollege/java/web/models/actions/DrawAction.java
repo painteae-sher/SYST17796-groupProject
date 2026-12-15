@@ -18,7 +18,7 @@ public class DrawAction extends Action{ //CalloutAction is a subtype of Action
 	public boolean execute() {
 		if(RequestValidator.validate(this)) //ensure the action is allowed before continuing
 			//TODO: update this draw to include card count when uno util updated
-			return UnoUtil.pickupCards(); //send action to game
+			return UnoUtil.pickupCards(this.getPlayer().getName(), drawAmount); //send action to game
 		return false;
 	}
 	

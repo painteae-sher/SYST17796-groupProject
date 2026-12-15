@@ -19,7 +19,7 @@ public class UnoAction extends Action{ //CalloutAction is a subtype of Action
 	public boolean execute() {
 		if(RequestValidator.validate(this)) //ensure the action is allowed before continuing
 			//TODO: update this call when uno util updated;
-			return UnoUtil.callUno(); //send action to game
+			return UnoUtil.callUno(this.getPlayer().getName()); //send action to game
 		return false; 
 	}
 	

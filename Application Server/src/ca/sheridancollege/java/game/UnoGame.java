@@ -21,7 +21,7 @@ import ca.sheridancollege.java.models.UnoSymbol;
 public class UnoGame extends Game {
 
     public static final int MIN_PLAYERS = 2;
-    public static final int MAX_PLAYERS = 10;
+    public static final int MAX_PLAYERS = 4;
     public static final int STARTING_HAND_SIZE = 7;
 
     private final Map<String, UnoPlayer> players = new LinkedHashMap<>();
