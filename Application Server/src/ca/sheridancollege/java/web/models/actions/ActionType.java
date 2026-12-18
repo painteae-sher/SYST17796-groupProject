@@ -7,5 +7,6 @@ public enum ActionType {
 	DRAW,		//if a player draws one or more cards (one for now) 
 	PLAY,		//if a player plays a card in-game
 	UNO,		//if a player calls UNO
-	CALLOUT		//if a player catches another NOT calling UNO
+	CALLOUT,		//if a player catches another NOT calling UNO
+	ATTENDANCE
 }

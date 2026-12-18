@@ -73,9 +73,7 @@ public class UnoUtil {
 	//TODO: add parameters
 	public static UnoPlayer getPlayer(String username) { //return a player object from its name
 		//TODO: finish method
-		System.out.println("PLAYER GOT INFO");
 		UnoPlayer toReturn = game.getPlayer(username);
-		System.out.println(toReturn);
 		return toReturn;
 	}
 	

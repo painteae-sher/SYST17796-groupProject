@@ -1,6 +1,7 @@
 package ca.sheridancollege.java.web.services;
 
 import ca.sheridancollege.java.web.models.actions.Action;
+import ca.sheridancollege.java.web.models.actions.AttendanceAction;
 import ca.sheridancollege.java.web.models.actions.CalloutAction;
 import ca.sheridancollege.java.web.models.actions.DrawAction;
 import ca.sheridancollege.java.web.models.actions.PlayAction;
@@ -18,20 +19,20 @@ public class RequestValidator {
 	private static boolean actionPlayerExists(Action action) {
 		return (
 				action.getPlayer() != null &&
-				UnoUtil.getPlayer(action.getPlayer().getName()) != null
+				UnoUtil.getPlayer(action.getPlayer()) != null
 				);
 	}
 	
 	//validate calling uno on another player
 	public static boolean validate(CalloutAction action) {
 		//TODO: add validation logic
-		return false;
+		return actionPlayerExists(action) && !action.getPlayer().equals(UnoUtil.getActivePlayer());
 	}
 	
 	//validate card drawing
 	public static boolean validate(DrawAction action) {
 		if(actionPlayerExists(action)) {
-			if(action.getPlayer().getName().equals(UnoUtil.getActivePlayer()))
+			if(action.getPlayer().equals(UnoUtil.getActivePlayer()))
 				return true;
 		}
 		return false;
@@ -41,7 +42,7 @@ public class RequestValidator {
 	public static boolean validate(PlayAction action) {
 		//TODO: add card matching logic
 		if(actionPlayerExists(action)) {
-			if(action.getPlayer().getName().equals(UnoUtil.getActivePlayer()))
+			if(action.getPlayer().equals(UnoUtil.getActivePlayer()))
 				return true;
 		}
 		return false;
@@ -50,9 +51,14 @@ public class RequestValidator {
 	//validate readying for a game
 	public static boolean validate(ReadyAction action) {
 		//TODO: add player ready check logic
+		System.out.println("validating...");
 		if(actionPlayerExists(action)) {
-			if(!UnoUtil.isGameActive())
+			System.out.println("player exists");
+			System.out.println(UnoUtil.isGameActive());
+			if(!UnoUtil.isGameActive()) {
+				
 				return true;
+			}
 		}
 		return false;
 	}
@@ -60,7 +66,15 @@ public class RequestValidator {
 	//validate calling uno
 	public static boolean validate(UnoAction action) {
 		//TODO: add validation logic
+		if(actionPlayerExists(action) && 
+				UnoUtil.getPlayer(action.getPlayer()).getHandSize() == 1) return true;
 		return false;
+	}
+	
+	public static boolean validate(AttendanceAction action) {
+		return(
+				actionPlayerExists(action) != action.isPresent()
+		);
 	}
 
 }
