@@ -1,112 +1,130 @@
 package ca.sheridancollege.java.web.services;
 
+import ca.sheridancollege.java.game.UnoGame;
 import java.util.List;
 
 import ca.sheridancollege.java.models.Card;
 import ca.sheridancollege.java.models.Player;
+import ca.sheridancollege.java.models.UnoCard;
+import ca.sheridancollege.java.models.UnoPlayer;
+import org.springframework.beans.factory.annotation.Autowired;
 
 public class UnoUtil {
+    
+    static UnoGame game = new UnoGame();
 	//TODO: add parameters
-	public static boolean addPlayer() { //add a player to the game
+	public static boolean addPlayer(String username) { //add a player to the game
 		//TODO: finish method
-		return false;
+                return game.addPlayer(username);
 	}
 	
 	//TODO: add parameters
-	public static boolean removePlayer() { //remove a player from the game
+	public static boolean removePlayer(String username) { //remove a player from the game
 		//TODO: finish method
-		return false;
+                return game.removePlayer(username);
 	}
 	
 	//TODO: add parameters
-	public static boolean setPlayerReady() { //set player as 'ready' to start game
+	public static boolean setPlayerReady(String username, boolean isReady) { //set player as 'ready' to start game
 		//TODO: finish method
-		return false;
+                return game.setPlayerReady(username, isReady);
 	}
 	
 	//TODO: add parameters
-	public static boolean playCard() { //place a card on the discard
+	public static boolean playCard(String username, UnoCard card) { //place a card on the discard
 		//TODO: finish method
-		return false;
+                return game.playCard(username, card);
 	}
 	
 	//TODO: add parameters
-	public static boolean pickupCard() { //draw a card
+	public static boolean pickupCard(String username) { //draw a card
 		//TODO: finish method
-		return false;
+                return game.pickupCard(username);
 	}
 	
 	//TODO: add parameters
-	public static boolean pickupCards() { //draw one or more cards
+	public static boolean pickupCards(String username, int count) { //draw one or more cards
 		//TODO: finish method
-		return false;
+		return game.pickupCards(username, count);
 	}
 	
 	//TODO: add parameters
-	public static boolean callUno() { //call uno for a player
+	public static boolean callUno(String username) { //call uno for a player
 		//TODO: finish method
-		return false;
+		return game.callUno(username);
 	}
 	
 	//TODO: add parameters
-	public static boolean catchUno() { //a player catches another player not calling uno
+	public static boolean catchUno(String username) { //a player catches another player not calling uno
 		//TODO: finish method
-		return false;
+		return game.catchUno(username);
 	}
 	
 	public static boolean startGame() { //commence the game
 		//TODO: finish method
-		return false;
+		return game.startGame();
 	}
 	
 	public static boolean endGame() { //end the game
 		//TODO: finish method
-		return false;
+		return game.endGame();
 	}
 	
 	//TODO: add parameters
-	public static Player getPlayer(String username) { //return a player object from its name
+	public static UnoPlayer getPlayer(String username) { //return a player object from its name
 		//TODO: finish method
-		return null;
+		System.out.println("PLAYER GOT INFO");
+		UnoPlayer toReturn = game.getPlayer(username);
+		System.out.println(toReturn);
+		return toReturn;
 	}
 	
 	//TODO: add parameters
 	public static List<Player> getPlayers(){ //return a list of all players in-game
 		//TODO: finish method
-		return null;
+		return game.getPlayers();
 	}
 	
 	public static int getPlayerCount() { //return the number of players in-game
-		return 0;
+		return game.getPlayers().size();
 	}
 	
 	public static boolean isGameActive() { //return if the game is in-progress
 		//TODO: finish method
-		return false;
+		return game.isGameActive();
 	}
 	
 	public static int getTurnNumber() { //return number of turns since game start
 		//TODO: finish method
-		return 0;
+		return game.getTurnNumber();
 	}
 	
 	public static Card getTopCard() { //return top card of discard pile
 		//TODO: finish method
-		return null;
+		return game.getTopCard();
 	}
 	
 	public static String getActivePlayer() { //return player taking a turn
 		//TODO: finish method
-		return null;
+		Player player = game.getCurrentPlayer();
+		if(player != null) {
+			return player.getName();
+		}
+		else return null;
+		
 	}
 	
 	public static int getTurnOrder() { //return direction the player list rotates
 		//TODO: finish method
-		return 0;
+		return game.getDirection();
 	}
 	
 	public static String getWinningPlayer() { //return name of the player with least cards
 		//TODO: finish method
-		return null;
+		Player player = game.getWinningPlayer();
+		if(player != null) {
+			return player.getName();
+		}
+		else return null;
 	}
 }
