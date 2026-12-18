@@ -1,12 +1,17 @@
 package ca.sheridancollege.java.models;
 
-import ca.sheridancollege.java.models.Card;
 import java.util.Objects;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
 public class UnoCard extends Card {
 
-    private final UnoColor color;
-    private final UnoSymbol symbol;
+    private UnoColor color;
+    private UnoSymbol symbol;
 
     public UnoCard(UnoColor color, UnoSymbol symbol) {
         if (color == null || symbol == null) {

@@ -3,9 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Azyreth/Documents/sheridan/java/SYST17796-groupProject/Application%20Server/src/ca/sheridancollege/java/UnoGameServer.java</file>
-            <file>file:/C:/Users/Azyreth/Documents/sheridan/java/SYST17796-groupProject/Application%20Server/build.xml</file>
-            <file>file:/C:/Users/Azyreth/Documents/sheridan/java/SYST17796-groupProject/Application%20Server/src/ca/sheridancollege/java/interface/controllers/PlayerAccessController.java</file>
+            <file>file:/C:/Users/Azyreth/Documents/sheridan/java/SYST17796-groupProject/Application%20Server/src/ca/sheridancollege/java/web/controllers/ActionController.java</file>
+            <file>file:/C:/Users/Azyreth/Documents/sheridan/java/SYST17796-groupProject/Application%20Server/src/ca/sheridancollege/java/web/tests/DefaultServiceTest.java</file>
+            <file>file:/C:/Users/Azyreth/Documents/sheridan/java/SYST17796-groupProject/Application%20Server/src/ca/sheridancollege/java/web/tests/ServiceGameTest.java</file>
+            <file>file:/C:/Users/Azyreth/Documents/sheridan/java/SYST17796-groupProject/Application%20Server/src/ca/sheridancollege/java/web/controllers/GameStateViewController.java</file>
         </group>
     </open-files>
 </project-private>
