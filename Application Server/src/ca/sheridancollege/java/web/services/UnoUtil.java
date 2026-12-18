@@ -97,7 +97,7 @@ public class UnoUtil {
 		return game.getTurnNumber();
 	}
 	
-	public static Card getTopCard() { //return top card of discard pile
+	public static UnoCard getTopCard() { //return top card of discard pile
 		//TODO: finish method
 		return game.getTopCard();
 	}

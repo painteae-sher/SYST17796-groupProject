@@ -8,12 +8,13 @@ import org.springframework.web.bind.annotation.RestController;
 import ca.sheridancollege.java.models.Player;
 import ca.sheridancollege.java.web.models.GameState;
 import ca.sheridancollege.java.web.services.UnoUtil;
+import org.springframework.web.bind.annotation.PostMapping;
 
 @RestController
 public class GameStateViewController {
 
 	@GetMapping("/state") //respond to GET requests at /state
-	@ResponseBody()
+	@ResponseBody
 	public GameState getPlayer() { //expecting a GameState object return
 		System.out.println("getting state");
 		//create and return a GameState
@@ -28,4 +29,10 @@ public class GameStateViewController {
 				UnoUtil.getPlayers()
 				);
 	}
+        
+        @PostMapping("/start")
+        @ResponseBody
+        public boolean startGame(){
+            return UnoUtil.startGame();
+        }
 }

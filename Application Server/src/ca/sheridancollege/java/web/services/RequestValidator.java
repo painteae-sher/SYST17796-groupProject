@@ -41,11 +41,12 @@ public class RequestValidator {
 	//validate playing a card
 	public static boolean validate(PlayAction action) {
 		//TODO: add card matching logic
-		if(actionPlayerExists(action)) {
-			if(action.getPlayer().equals(UnoUtil.getActivePlayer()))
-				return true;
-		}
-		return false;
+		return (
+			actionPlayerExists(action) &&
+			action.getPlayer().equals(UnoUtil.getActivePlayer()) &&
+			UnoUtil.getPlayer(action.getPlayer()).getHand().contains(action.getCard()) &&
+			(UnoUtil.getTopCard().getSymbol() == action.getCard().getSymbol() || UnoUtil.getTopCard().getColor() == action.getCard().getColor())
+		);
 	}
 	
 	//validate readying for a game
@@ -66,7 +67,7 @@ public class RequestValidator {
 	//validate calling uno
 	public static boolean validate(UnoAction action) {
 		//TODO: add validation logic
-		if(actionPlayerExists(action) && 
+		if(actionPlayerExists(action) && action.getPlayer().equals(UnoUtil.getActivePlayer()) &&
 				UnoUtil.getPlayer(action.getPlayer()).getHandSize() == 1) return true;
 		return false;
 	}
