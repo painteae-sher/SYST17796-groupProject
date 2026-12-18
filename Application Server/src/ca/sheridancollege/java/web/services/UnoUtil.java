@@ -11,8 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 public class UnoUtil {
     
-        @Autowired
-        static UnoGame game;
+    static UnoGame game = new UnoGame();
 	//TODO: add parameters
 	public static boolean addPlayer(String username) { //add a player to the game
 		//TODO: finish method
@@ -74,7 +73,10 @@ public class UnoUtil {
 	//TODO: add parameters
 	public static UnoPlayer getPlayer(String username) { //return a player object from its name
 		//TODO: finish method
-		return game.getPlayer(username);
+		System.out.println("PLAYER GOT INFO");
+		UnoPlayer toReturn = game.getPlayer(username);
+		System.out.println(toReturn);
+		return toReturn;
 	}
 	
 	//TODO: add parameters
@@ -104,7 +106,12 @@ public class UnoUtil {
 	
 	public static String getActivePlayer() { //return player taking a turn
 		//TODO: finish method
-		return game.getCurrentPlayer().getName();
+		Player player = game.getCurrentPlayer();
+		if(player != null) {
+			return player.getName();
+		}
+		else return null;
+		
 	}
 	
 	public static int getTurnOrder() { //return direction the player list rotates
@@ -114,6 +121,10 @@ public class UnoUtil {
 	
 	public static String getWinningPlayer() { //return name of the player with least cards
 		//TODO: finish method
-		return game.getWinningPlayer().getName();
+		Player player = game.getWinningPlayer();
+		if(player != null) {
+			return player.getName();
+		}
+		else return null;
 	}
 }

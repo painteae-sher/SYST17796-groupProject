@@ -19,6 +19,7 @@ public class PlayerViewController {
 		//player does not exist
 		
 		//use UnoUtil to retrieve the player
+		System.out.println("looking for "+name);
 		return UnoUtil.getPlayer(name);
 	}
 }
