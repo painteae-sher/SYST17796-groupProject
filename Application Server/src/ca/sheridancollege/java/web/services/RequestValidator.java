@@ -1,5 +1,6 @@
 package ca.sheridancollege.java.web.services;
 
+import ca.sheridancollege.java.models.UnoColor;
 import ca.sheridancollege.java.web.models.actions.Action;
 import ca.sheridancollege.java.web.models.actions.AttendanceAction;
 import ca.sheridancollege.java.web.models.actions.CalloutAction;
@@ -44,12 +45,12 @@ public class RequestValidator {
 		return (
 			actionPlayerExists(action) &&
 			action.getPlayer().equals(UnoUtil.getActivePlayer()) &&
-			UnoUtil.getPlayer(action.getPlayer()).getHand().contains(action.getCard()) &&
+			UnoUtil.hasCard(action.getPlayer(), action.getCard()) &&
 			(
 					UnoUtil.getTopCard().getSymbol() == action.getCard().getSymbol() || 
 					UnoUtil.getTopCard().getColor() == action.getCard().getColor() ||
 					action.getCard().getSymbol().isWild()
-					)
+					) && action.getCard().getColor() != UnoColor.WILD
 		);
 	}
 	

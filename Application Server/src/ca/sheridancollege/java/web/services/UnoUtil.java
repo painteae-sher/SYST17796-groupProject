@@ -125,4 +125,8 @@ public class UnoUtil {
 		}
 		else return null;
 	}
+	
+	public static boolean hasCard(String player, UnoCard card) {
+		return UnoUtil.getPlayer(player).hasCard(card);
+	}
 }
