@@ -26,7 +26,7 @@ public class RequestValidator {
 	//validate calling uno on another player
 	public static boolean validate(CalloutAction action) {
 		//TODO: add validation logic
-		return actionPlayerExists(action) && !action.getPlayer().equals(UnoUtil.getActivePlayer());
+		return actionPlayerExists(action);
 	}
 	
 	//validate card drawing
