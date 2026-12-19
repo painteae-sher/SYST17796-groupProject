@@ -4,6 +4,7 @@ import { Lobby } from "./components/Lobby";
 import type { Card } from "./models/Card";
 import type { Player } from "./models/Player";
 import { Type, Value } from "./models/enums";
+import { ColorChangeAnnouncement } from "./components/WildColorEffect.tsx";
 
 const cardPool: Card[] = [
     { cardType: Type.BLUE, cardValue: Value.ONE },
@@ -15,6 +16,7 @@ const cardPool: Card[] = [
     { cardType: Type.BLUE, cardValue: Value.DRAW_TWO },
     { cardType: Type.RED, cardValue: Value.FOUR },
     { cardType: Type.GREEN, cardValue: Value.SIX },
+    { cardType: Type.WILD, cardValue: Value.WILD },
 ];
 
 const initialHand: Card[] = cardPool.slice(0, 7).map((c, i) => ({
@@ -23,6 +25,7 @@ const initialHand: Card[] = cardPool.slice(0, 7).map((c, i) => ({
 }));
 
 export default function App() {
+    const [announcedColor, setAnnouncedColor] = useState<Type | null>(null);
     const [gameActive, setGameActive] = useState(false);
     const [currentUsername, setCurrentUsername] = useState<string | null>(null);
     const [players, setPlayers] = useState<Player[]>([
@@ -69,6 +72,10 @@ export default function App() {
         setTopCard({ ...card, id: crypto.randomUUID() });
         setActiveColor(chosenColor ?? card.cardType);
 
+        if (chosenColor) {
+            setAnnouncedColor(chosenColor);
+        }
+
         let nextClockwise = isClockwise;
         if (card.cardValue === Value.REVERSE) {
             nextClockwise = !isClockwise;
@@ -76,7 +83,11 @@ export default function App() {
         }
 
         setHand((prev) => prev.filter((_, i) => i !== index));
-        setStatusMessage(`Played ${card.cardType} ${card.cardValue}`);
+        setStatusMessage(
+            chosenColor
+                ? `Played WILD — Colour changed to ${chosenColor}`
+                : `Played ${card.cardType} ${card.cardValue}`
+        );
         stepTurn(card.cardValue === Value.SKIP ? 2 : 1, nextClockwise);
     };
 
@@ -117,6 +128,7 @@ export default function App() {
     }
 
     return (
+        <>
         <ActiveGame
             players={players}
             currentUsername={currentUsername}
@@ -134,5 +146,10 @@ export default function App() {
             onReverse={handleReverse}
             onSkip={handleSkip}
         />
+    <ColorChangeAnnouncement
+        announcedColor={announcedColor}
+        onComplete={() => setAnnouncedColor(null)}
+    />
+    </>
     );
 }
