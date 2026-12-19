@@ -17,7 +17,7 @@ public class CalloutAction extends Action{ //CalloutAction is a subtype of Actio
 	//this unique class exists to modify the constructor
 	//and finish the execute method;
 	
-	public CalloutAction(String player, Card card) {
+	public CalloutAction(String player) {
 		super(ActionType.CALLOUT, player); //call super with correct Action Type
 	}
 	

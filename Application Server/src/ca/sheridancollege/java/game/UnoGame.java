@@ -203,15 +203,15 @@ public class UnoGame extends Game {
         }
 
         UnoColor newColor = card.getColor();
-        if (card.isWild()) {
-            if (chosenColor == null) {
-                newColor = bestColorFor(p, card);
-            } else if (chosenColor == UnoColor.WILD) {
-                return false;
-            } else {
-                newColor = chosenColor;
-            }
-        }
+//        if (card.isWild()) {
+//            if (chosenColor == null) {
+//                newColor = bestColorFor(p, card);
+//            } else if (chosenColor == UnoColor.WILD) {
+//                return false;
+//            } else {
+//                newColor = chosenColor;
+//            }
+//        }
 
         p.removeCard(card);
         unoVulnerable = null;
