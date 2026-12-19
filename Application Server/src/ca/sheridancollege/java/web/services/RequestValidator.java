@@ -45,7 +45,11 @@ public class RequestValidator {
 			actionPlayerExists(action) &&
 			action.getPlayer().equals(UnoUtil.getActivePlayer()) &&
 			UnoUtil.getPlayer(action.getPlayer()).getHand().contains(action.getCard()) &&
-			(UnoUtil.getTopCard().getSymbol() == action.getCard().getSymbol() || UnoUtil.getTopCard().getColor() == action.getCard().getColor())
+			(
+					UnoUtil.getTopCard().getSymbol() == action.getCard().getSymbol() || 
+					UnoUtil.getTopCard().getColor() == action.getCard().getColor() ||
+					action.getCard().getSymbol().isWild()
+					)
 		);
 	}
 	
