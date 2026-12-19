@@ -20,6 +20,7 @@ public class GameStateViewController {
 				UnoUtil.isGameActive(),		//go through all constructor needs
 				UnoUtil.getTurnNumber(),	//and return the applicable values
 				UnoUtil.getTopCard(),		//from UnoUtil
+				UnoUtil.getCurrentColor(),
 				UnoUtil.getActivePlayer(),
 				UnoUtil.getPlayerCount(),
 				UnoUtil.getWinningPlayer(),
