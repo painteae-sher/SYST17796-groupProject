@@ -43,6 +43,7 @@ public class RequestValidator {
 	public static boolean validate(PlayAction action) {
 		//TODO: add card matching logic
 		if (
+			action.getCard().getColor() != null && action.getCard().getClass() != null &&
 			actionPlayerExists(action) &&
 			action.getPlayer().equals(UnoUtil.getActivePlayer()) &&
 			UnoUtil.hasCard(action.getPlayer(), action.getCard())) {
