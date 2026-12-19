@@ -14,6 +14,7 @@ import {
     callUno,
     callOut,
 } from "./api/gameAPI";
+import type { Type } from "./models/enums";
 
 export default function App() {
     const [currentUsername, setCurrentUsername] = useState<string | null>(null);
@@ -52,14 +53,14 @@ export default function App() {
     const handleStartGame = () =>
         send(() => startGame(), "Couldn't start the game.");
 
-    const handlePlayCard = (card: Card) => {
+    const handlePlayCard = (card: Card, _index?: number, chosenColor?:Type) => {
         if (!currentUsername) return;
-        return send(() => playCard(currentUsername, card), "You can't play that card.");
+        return send(() => playCard(currentUsername, card, chosenColor), "You can't play that card. and not allowed.  sorry :(");
     };
 
     const handleDrawCard = () => {
         if (!currentUsername) return;
-        return send(() => drawCard(currentUsername), "Couldn't draw a card.");
+        return send(() => drawCard(currentUsername), "Couldn't draw a card. shoose another one or else ");
     };
 
     if (!gameActive || !currentUsername || !topCard) {
