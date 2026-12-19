@@ -1,12 +1,10 @@
 package ca.sheridancollege.java.web.controllers;
 
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import ca.sheridancollege.java.models.Player;
-import ca.sheridancollege.java.web.models.GameState;
+import ca.sheridancollege.java.models.GameState;
 import ca.sheridancollege.java.web.services.UnoUtil;
 import org.springframework.web.bind.annotation.PostMapping;
 

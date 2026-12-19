@@ -1,9 +1,6 @@
-package ca.sheridancollege.java.web.models;
+package ca.sheridancollege.java.models;
 
 import java.util.List;
-
-import ca.sheridancollege.java.models.Card;
-import ca.sheridancollege.java.models.Player;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
