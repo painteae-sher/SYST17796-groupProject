@@ -1,5 +1,6 @@
 package ca.sheridancollege.java.web.services;
 
+import ca.sheridancollege.java.models.UnoColor;
 import ca.sheridancollege.java.web.models.actions.Action;
 import ca.sheridancollege.java.web.models.actions.AttendanceAction;
 import ca.sheridancollege.java.web.models.actions.CalloutAction;
@@ -41,21 +42,25 @@ public class RequestValidator {
 	//validate playing a card
 	public static boolean validate(PlayAction action) {
 		//TODO: add card matching logic
-		return (
+		if (
 			actionPlayerExists(action) &&
 			action.getPlayer().equals(UnoUtil.getActivePlayer()) &&
-			UnoUtil.getPlayer(action.getPlayer()).getHand().contains(action.getCard()) &&
-			(UnoUtil.getTopCard().getSymbol() == action.getCard().getSymbol() || UnoUtil.getTopCard().getColor() == action.getCard().getColor())
-		);
+			UnoUtil.hasCard(action.getPlayer(), action.getCard())) {
+			System.out.println("player has card");
+			if((
+					UnoUtil.getTopCard().getSymbol() == action.getCard().getSymbol() || 
+					UnoUtil.getTopCard().getColor() == action.getCard().getColor() ||
+					action.getCard().getSymbol().isWild()
+					) && action.getCard().getColor() != UnoColor.WILD
+		){return true;}
+		}
+		return false;
 	}
 	
 	//validate readying for a game
 	public static boolean validate(ReadyAction action) {
 		//TODO: add player ready check logic
-		System.out.println("validating...");
 		if(actionPlayerExists(action)) {
-			System.out.println("player exists");
-			System.out.println(UnoUtil.isGameActive());
 			if(!UnoUtil.isGameActive()) {
 				
 				return true;
