@@ -6,6 +6,7 @@ import type { Player } from "../models/Player";
 interface LobbyProps {
     players: Player[];
     currentUsername: string | null;
+    statusMessage?:string|null;
     onJoinLobby: (username: string) => void;
     onToggleReady: (username: string, isReady: boolean) => void;
     onStartGame: () => void;
@@ -14,6 +15,7 @@ interface LobbyProps {
 export function Lobby({
                           players,
                           currentUsername,
+                          statusMessage,
                           onJoinLobby,
                           onToggleReady,
                           onStartGame,
@@ -46,7 +48,9 @@ export function Lobby({
                             ? "Wait for all players to ready up"
                             : "Enter a username to join the table"}
                     </p>
+
                 </div>
+                {statusMessage && <p className="text-center text-sm text-red-400">{statusMessage}</p>}
 
                 {!currentUsername ? (
                     <form onSubmit={handleJoinSubmit} className="flex flex-col gap-3">
