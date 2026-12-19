@@ -14,7 +14,6 @@ public class GameStateViewController {
 	@GetMapping("/state") //respond to GET requests at /state
 	@ResponseBody
 	public GameState getPlayer() { //expecting a GameState object return
-		System.out.println("getting state");
 		//create and return a GameState
 		return new GameState(
 				UnoUtil.isGameActive(),		//go through all constructor needs

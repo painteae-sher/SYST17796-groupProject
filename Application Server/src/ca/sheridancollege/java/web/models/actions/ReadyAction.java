@@ -20,9 +20,7 @@ public class ReadyAction extends Action{ //CalloutAction is a subtype of Action
 	}
 	
 	public boolean execute() {
-		System.out.println("executing...");
 		if(RequestValidator.validate(this)) {//ensure the action is allowed before continuing
-			System.out.println("ready valid");
 			//TODO: update this call when uno util updated
 			return UnoUtil.setPlayerReady(this.getPlayer(), ready); 
 		}//send action to game

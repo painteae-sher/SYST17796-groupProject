@@ -58,7 +58,8 @@ public class UnoCard extends Card {
             return false;
         }
         UnoCard c = (UnoCard) o;
-        return color == c.color && symbol == c.symbol;
+        boolean toReturn = (isWild() && c.isWild())?symbol == c.symbol:color == c.color && symbol == c.symbol;
+        return toReturn;
     }
 
     @Override

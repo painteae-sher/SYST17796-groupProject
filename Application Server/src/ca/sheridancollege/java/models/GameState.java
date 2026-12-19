@@ -1,4 +1,4 @@
-package ca.sheridancollege.java.web.models;
+package ca.sheridancollege.java.models;
 
 import java.util.List;
 

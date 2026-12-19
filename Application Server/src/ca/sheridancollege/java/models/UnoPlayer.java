@@ -36,7 +36,10 @@ public class UnoPlayer extends Player {
     }
 
     public boolean hasCard(UnoCard card) {
-        return hand.contains(card);
+        for(UnoCard c : hand) {
+        	if(c.equals(card)) return true;
+        }
+        return false;
     }
 
     public void addCard(UnoCard card) {
