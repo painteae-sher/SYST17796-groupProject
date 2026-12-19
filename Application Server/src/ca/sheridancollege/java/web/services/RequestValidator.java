@@ -1,5 +1,7 @@
 package ca.sheridancollege.java.web.services;
 
+import ca.sheridancollege.java.models.UnoCard;
+import ca.sheridancollege.java.models.UnoColor;
 import ca.sheridancollege.java.web.models.actions.Action;
 import ca.sheridancollege.java.web.models.actions.CalloutAction;
 import ca.sheridancollege.java.web.models.actions.DrawAction;
@@ -41,8 +43,15 @@ public class RequestValidator {
 	public static boolean validate(PlayAction action) {
 		//TODO: add card matching logic
 		if(actionPlayerExists(action)) {
-			if(action.getPlayer().getName().equals(UnoUtil.getActivePlayer()))
+			if(action.getPlayer().getName().equals(UnoUtil.getActivePlayer())) {
+				//a wild card can't be played until the player has chosen
+				//one of the four real colours for it
+				if(action.getCard() instanceof UnoCard && ((UnoCard) action.getCard()).isWild()) {
+					UnoColor chosen = action.getChosenColor();
+					return chosen != null && chosen != UnoColor.WILD;
+				}
 				return true;
+			}
 		}
 		return false;
 	}

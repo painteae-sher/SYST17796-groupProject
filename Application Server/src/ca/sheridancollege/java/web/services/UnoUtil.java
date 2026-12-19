@@ -2,10 +2,16 @@ package ca.sheridancollege.java.web.services;
 
 import java.util.List;
 
+import ca.sheridancollege.java.game.UnoGame;
 import ca.sheridancollege.java.models.Card;
 import ca.sheridancollege.java.models.Player;
+import ca.sheridancollege.java.models.UnoCard;
+import ca.sheridancollege.java.models.UnoColor;
+import ca.sheridancollege.java.models.UnoPlayer;
 
 public class UnoUtil {
+	private static final UnoGame game = new UnoGame(); //the single game this server runs
+	
 	//TODO: add parameters
 	public static boolean addPlayer() { //add a player to the game
 		//TODO: finish method
@@ -24,10 +30,12 @@ public class UnoUtil {
 		return false;
 	}
 	
-	//TODO: add parameters
-	public static boolean playCard() { //place a card on the discard
-		//TODO: finish method
-		return false;
+	//place a card on the discard pile; for a wild card chosenColor is the
+	//colour the player picked, which becomes the colour to match next
+	public static boolean playCard(Player player, Card card, UnoColor chosenColor) {
+		if(player == null || !(card instanceof UnoCard))
+			return false;
+		return game.playCard(player.getName(), (UnoCard) card, chosenColor);
 	}
 	
 	//TODO: add parameters
@@ -64,10 +72,8 @@ public class UnoUtil {
 		return false;
 	}
 	
-	//TODO: add parameters
 	public static Player getPlayer(String username) { //return a player object from its name
-		//TODO: finish method
-		return null;
+		return game.getPlayer(username);
 	}
 	
 	//TODO: add parameters
@@ -81,8 +87,7 @@ public class UnoUtil {
 	}
 	
 	public static boolean isGameActive() { //return if the game is in-progress
-		//TODO: finish method
-		return false;
+		return game.isGameActive();
 	}
 	
 	public static int getTurnNumber() { //return number of turns since game start
@@ -91,13 +96,18 @@ public class UnoUtil {
 	}
 	
 	public static Card getTopCard() { //return top card of discard pile
-		//TODO: finish method
-		return null;
+		return game.getTopCard();
+	}
+	
+	//return the colour that must be matched next; this is the colour the
+	//player chose if the top card is a wild card
+	public static UnoColor getCurrentColor() {
+		return game.getCurrentColor();
 	}
 	
 	public static String getActivePlayer() { //return player taking a turn
-		//TODO: finish method
-		return null;
+		UnoPlayer active = game.getCurrentPlayer();
+		return active == null ? null : active.getName();
 	}
 	
 	public static int getTurnOrder() { //return direction the player list rotates
