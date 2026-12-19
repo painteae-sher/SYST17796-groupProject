@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Card } from "../models/Card";
-import { fetchState, toClientCard } from "./gameApi";
-import type { ServerGameState } from "./gameApi";
+import { fetchState, toClientCard } from "./gameAPI";
+import type { ServerGameState } from "./gameAPI";
 
 export function useGameSync(username: string | null, intervalMs = 1000) {
     const [state, setState] = useState<ServerGameState | null>(null);
