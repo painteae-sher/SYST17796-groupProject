@@ -15,20 +15,21 @@ import {
     callOut,
 } from "./api/gameAPI";
 import type { Type } from "./models/enums";
+import {ColorChangeAnnouncement} from "./components/WildColorEffect.tsx";
 
 export default function App() {
     const [currentUsername, setCurrentUsername] = useState<string | null>(null);
     const [statusMessage, setStatusMessage] = useState<string | null>(null);
     const { state, hand, refresh } = useGameSync(currentUsername);
 
-    // Everything below comes from the server
+    const [announcedColor, setAnnouncedColor] = useState<Type | null>(null);
     const players = state ? toClientPlayers(state) : [];
     const gameActive = state?.game_active ?? false;
     const activeTurnUsername = state?.active_player ?? "";
     const isClockwise = state?.order === 1;
     const topCard = state?.top_Card ? toClientCard(state.top_Card) : null;
 
-    // Sends one action, shows a message if the server says no, then reloads the data
+
     const send = async (action: () => Promise<boolean>, failMessage: string) => {
         let accepted = false;
         try {
@@ -55,6 +56,7 @@ export default function App() {
 
     const handlePlayCard = (card: Card, _index?: number, chosenColor?:Type) => {
         if (!currentUsername) return;
+        if (chosenColor)setAnnouncedColor(chosenColor);
         return send(() => playCard(currentUsername, card, chosenColor), "You can't play that card. and not allowed.  sorry :(");
     };
 
@@ -76,6 +78,7 @@ export default function App() {
     }
 
     return (
+        <>
         <ActiveGame
             players={players}
             currentUsername={currentUsername}
@@ -90,5 +93,6 @@ export default function App() {
             onCallUno={() => send(() => callUno(currentUsername), "Couldn't call UNO.")}
             onCatchUno={() => send(() => callOut(currentUsername), "Nobody to catch.")}
         />
+        <ColorChangeAnnouncement announcedColor={announcedColor} onComplete={()=>(setAnnouncedColor(null))}/></>
     );
 }

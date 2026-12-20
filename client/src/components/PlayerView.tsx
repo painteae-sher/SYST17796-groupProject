@@ -4,6 +4,7 @@ import { AlertTriangle, Megaphone } from "lucide-react";
 import type { Card } from "../models/Card";
 import { Type } from "../models/enums";
 import { HandCarousel } from "./HandCarousel";
+import { WildColorPicker } from "./WildColorEffect";
 
 const WILD_COLORS: { type: Type; label: string; bg: string }[] = [
     { type: Type.RED, label: "Red", bg: "bg-red-600 hover:bg-red-500" },
@@ -32,6 +33,9 @@ export function PlayerView({
     const [pendingWild, setPendingWild] = useState<{ card: Card; index: number } | null>(null);
 
     const handleCardClick = (card: Card, index: number) => {
+        console.log("CARD SELECTED:", card);
+        console.log("CARD TYPE:", card.cardType);
+        console.log("CARD VALUE:", card.cardValue);
         if (!isMyTurn) return;
 
         if (card.cardType === Type.WILD) {
@@ -97,48 +101,11 @@ export function PlayerView({
             />
 
             {/* Wild Color Picker Modal */}
-            <AnimatePresence>
-                {pendingWild && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
-                    >
-                        <motion.div
-                            initial={{ scale: 0.9, y: 16 }}
-                            animate={{ scale: 1, y: 0 }}
-                            exit={{ scale: 0.9, y: 16 }}
-                            className="bg-slate-800 border border-white/15 rounded-2xl p-6 w-full max-w-xs shadow-2xl flex flex-col gap-4"
-                        >
-                            <h2 className="text-white text-lg font-bold text-center">
-                                Choose Wild Color
-                            </h2>
-
-                            <div className="grid grid-cols-2 gap-3">
-                                {WILD_COLORS.map((c) => (
-                                    <button
-                                        key={c.type}
-                                        type="button"
-                                        onClick={() => handlePickColor(c.type)}
-                                        className={`py-3 rounded-xl font-bold text-white cursor-pointer transition ${c.bg}`}
-                                    >
-                                        {c.label}
-                                    </button>
-                                ))}
-                            </div>
-
-                            <button
-                                type="button"
-                                onClick={() => setPendingWild(null)}
-                                className="text-xs text-slate-400 hover:text-white cursor-pointer"
-                            >
-                                Cancel
-                            </button>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <WildColorPicker
+                isOpen={pendingWild !== null && isMyTurn}
+                onSelect={handlePickColor}
+                onCancel={() => setPendingWild(null)}
+            />
         </div>
     );
 }
