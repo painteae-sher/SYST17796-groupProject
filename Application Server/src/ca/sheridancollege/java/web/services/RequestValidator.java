@@ -73,7 +73,7 @@ public class RequestValidator {
 	public static boolean validate(UnoAction action) {
 		//TODO: add validation logic
 		if(actionPlayerExists(action) && action.getPlayer().equals(UnoUtil.getActivePlayer()) &&
-				UnoUtil.getPlayer(action.getPlayer()).getHandSize() == 1) return true;
+				UnoUtil.getPlayer(action.getPlayer()).getHandSize() <= 2) return true;
 		return false;
 	}
 	
