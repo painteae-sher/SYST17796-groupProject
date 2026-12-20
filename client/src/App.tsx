@@ -2,109 +2,68 @@ import { useState } from "react";
 import { ActiveGame } from "./components/ActiveGame";
 import { Lobby } from "./components/Lobby";
 import type { Card } from "./models/Card";
-import type { Player } from "./models/Player";
-import { Type, Value } from "./models/enums";
-
-const cardPool: Card[] = [
-    { cardType: Type.BLUE, cardValue: Value.ONE },
-    { cardType: Type.BLUE, cardValue: Value.THREE },
-    { cardType: Type.BLUE, cardValue: Value.FIVE },
-    { cardType: Type.BLUE, cardValue: Value.SEVEN },
-    { cardType: Type.BLUE, cardValue: Value.SKIP },
-    { cardType: Type.BLUE, cardValue: Value.REVERSE },
-    { cardType: Type.BLUE, cardValue: Value.DRAW_TWO },
-    { cardType: Type.RED, cardValue: Value.FOUR },
-    { cardType: Type.GREEN, cardValue: Value.SIX },
-];
-
-const initialHand: Card[] = cardPool.slice(0, 7).map((c, i) => ({
-    ...c,
-    id: `init-${i}`,
-}));
+import { useGameSync } from "./api/useGameSync";
+import {
+    toClientPlayers,
+    toClientCard,
+    joinLobby,
+    setReady,
+    startGame,
+    playCard,
+    drawCard,
+    callUno,
+    callOut,
+} from "./api/gameAPI";
+import type { Type } from "./models/enums";
 
 export default function App() {
-    const [gameActive, setGameActive] = useState(false);
     const [currentUsername, setCurrentUsername] = useState<string | null>(null);
-    const [players, setPlayers] = useState<Player[]>([
-        { username: "Bot_Alice", hand: [], handCount: 7, isReady: true },
-        { username: "Bot_Bob", hand: [], handCount: 5, isReady: true },
-        { username: "Bot_Charlie", hand: [], handCount: 3, isReady: true },
-    ]);
-
-    const [hand, setHand] = useState<Card[]>(initialHand);
-    const [topCard, setTopCard] = useState<Card>({ ...cardPool[0], id: "start" });
-    const [activeColor, setActiveColor] = useState<Type>(Type.BLUE);
-    const [isClockwise, setIsClockwise] = useState(true);
-    const [turnIndex, setTurnIndex] = useState(0);
     const [statusMessage, setStatusMessage] = useState<string | null>(null);
+    const { state, hand, refresh } = useGameSync(currentUsername);
 
-    const stepTurn = (steps: number, clockwise = isClockwise) => {
-        const delta = clockwise ? steps : -steps;
-        setTurnIndex((prev) => ((prev + delta) % players.length + players.length) % players.length);
-    };
+    // Everything below comes from the server
+    const players = state ? toClientPlayers(state) : [];
+    const gameActive = state?.game_active ?? false;
+    const activeTurnUsername = state?.active_player ?? "";
+    const isClockwise = state?.order === 1;
+    const topCard = state?.top_Card ? toClientCard(state.top_Card) : null;
 
-    const handleJoinLobby = (username: string) => {
-        setCurrentUsername(username);
-        setPlayers((prev) => [
-            ...prev,
-            { username, hand: [], handCount: initialHand.length, isReady: false },
-        ]);
-    };
-
-    const handleToggleReady = (username: string, isReady: boolean) => {
-        setPlayers((prev) =>
-            prev.map((p) => (p.username === username ? { ...p, isReady } : p))
-        );
-    };
-
-    const handleStartGame = () => {
-        // Start on your turn
-        const myIdx = players.findIndex((p) => p.username === currentUsername);
-        setTurnIndex(myIdx >= 0 ? myIdx : 0);
-        setGameActive(true);
-        setStatusMessage("Game started! Your turn.");
-    };
-
-    const handlePlayCard = (card: Card, index: number, chosenColor?: Type) => {
-        setTopCard({ ...card, id: crypto.randomUUID() });
-        setActiveColor(chosenColor ?? card.cardType);
-
-        let nextClockwise = isClockwise;
-        if (card.cardValue === Value.REVERSE) {
-            nextClockwise = !isClockwise;
-            setIsClockwise(nextClockwise);
+    // Sends one action, shows a message if the server says no, then reloads the data
+    const send = async (action: () => Promise<boolean>, failMessage: string) => {
+        let accepted = false;
+        try {
+            accepted = await action();
+            setStatusMessage(accepted ? null : failMessage);
+        } catch {
+            setStatusMessage("Can't reach the server.");
         }
+        await refresh();
+        return accepted;
+    };
 
-        setHand((prev) => prev.filter((_, i) => i !== index));
-        setStatusMessage(`Played ${card.cardType} ${card.cardValue}`);
-        stepTurn(card.cardValue === Value.SKIP ? 2 : 1, nextClockwise);
+    const handleJoinLobby = async (username: string) => {
+        if (await send(() => joinLobby(username), "Couldn't join the lobby.")) {
+            setCurrentUsername(username);
+        }
+    };
+
+    const handleToggleReady = (username: string, isReady: boolean) =>
+        send(() => setReady(username, isReady), "Couldn't change ready status.");
+
+    const handleStartGame = () =>
+        send(() => startGame(), "Couldn't start the game.");
+
+    const handlePlayCard = (card: Card, _index?: number, chosenColor?:Type) => {
+        if (!currentUsername) return;
+        return send(() => playCard(currentUsername, card, chosenColor), "You can't play that card. and not allowed.  sorry :(");
     };
 
     const handleDrawCard = () => {
-        const randomCard = cardPool[Math.floor(Math.random() * cardPool.length)];
-        setHand((prev) => [...prev, { ...randomCard, id: crypto.randomUUID() }]);
-        setStatusMessage("Drew a card.");
+        if (!currentUsername) return;
+        return send(() => drawCard(currentUsername), "Couldn't draw a card. shoose another one or else ");
     };
 
-    const handleNextTurn = () => {
-        stepTurn(1);
-        setStatusMessage("Turn ended.");
-    };
-
-    const handleReverse = () => {
-        const nextClockwise = !isClockwise;
-        setIsClockwise(nextClockwise);
-        setStatusMessage(
-            `Direction reversed (${nextClockwise ? "Clockwise" : "Counter-Clockwise"})`
-        );
-    };
-
-    const handleSkip = () => {
-        stepTurn(2);
-        setStatusMessage("Skipped next player!");
-    };
-
-    if (!gameActive || !currentUsername) {
+    if (!gameActive || !currentUsername || !topCard) {
         return (
             <Lobby
                 players={players}
@@ -120,19 +79,16 @@ export default function App() {
         <ActiveGame
             players={players}
             currentUsername={currentUsername}
-            activeTurnUsername={players[turnIndex]?.username ?? ""}
+            activeTurnUsername={activeTurnUsername}
             topCard={topCard}
-            activeColor={activeColor}
+            activeColor={topCard.cardType}
             isClockwise={isClockwise}
             hand={hand}
             statusMessage={statusMessage}
             onPlayCard={handlePlayCard}
             onDrawCard={handleDrawCard}
-            onCallUno={() => setStatusMessage(`${currentUsername} shouted UNO!`)}
-            onCatchUno={() => setStatusMessage("Caught an opponent without UNO!")}
-            onNextTurn={handleNextTurn}
-            onReverse={handleReverse}
-            onSkip={handleSkip}
+            onCallUno={() => send(() => callUno(currentUsername), "Couldn't call UNO.")}
+            onCatchUno={() => send(() => callOut(currentUsername), "Nobody to catch.")}
         />
     );
 }

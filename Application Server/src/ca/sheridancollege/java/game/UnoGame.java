@@ -42,7 +42,7 @@ public class UnoGame extends Game {
     private UnoCard drawnCard;
 
     public UnoGame() {
-        this(new Random(), true);
+        this(new Random(), false);
     }
 
     public UnoGame(Random random, boolean strictWildDrawFour) {

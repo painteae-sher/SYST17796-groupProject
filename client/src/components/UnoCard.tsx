@@ -25,6 +25,7 @@ const valueNameMap: Record<Value, string> = {
     [Value.REVERSE]: "Reverse",
     [Value.DRAW_TWO]: "Draw Two",
     [Value.DRAW_FOUR]: "Draw Four",
+    [Value.WILD]: "Wild",
 };
 
 function getCardImagePath(card: Card): string {

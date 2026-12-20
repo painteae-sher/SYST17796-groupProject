@@ -23,6 +23,7 @@ export const Value = {
     REVERSE: "REVERSE",
     DRAW_TWO: "DRAW_TWO",
     DRAW_FOUR: "DRAW_FOUR",
+    WILD: "WILD"
 } as const;
 
 export type Value = (typeof Value)[keyof typeof Value];
