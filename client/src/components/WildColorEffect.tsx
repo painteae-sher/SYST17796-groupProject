@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
     AnimatePresence,
     animate,
@@ -187,12 +187,13 @@ export function ColorChangeAnnouncement({
                                             onComplete,
                                         }: ColorChangeAnnouncementProps) {
     const option = COLOR_OPTIONS.find((c) => c.type === announcedColor);
+    const onCompleteRef = useRef(onComplete);
+    onCompleteRef.current = onComplete;
 
     useEffect(() => {
         if (!announcedColor) return;
-        const timer = setTimeout(() => onComplete(), 1800);
+        const timer = setTimeout(() => onCompleteRef.current(), 1800);
         return () => clearTimeout(timer);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [announcedColor]);
 
     return (
