@@ -21,7 +21,7 @@ class WebTest {
 	MockMvc mvc;
 	
 	@Test
-	void viewPlayer() throws Exception{
+	void testWebFetch() throws Exception{
 		try {
 			System.out.println("trying");
 			String name = "azzie";
@@ -29,15 +29,55 @@ class WebTest {
 				.accept(MediaType.APPLICATION_JSON))
 				.andDo(print())
 				.andExpect(status().isOk());
-			System.out.println("got");
-			String result = ra.andReturn().getResponse().getContentAsString();
-			System.out.println(result);
+			//above code throws error if it does not work
 			assertTrue(true);
 		}
 		catch(Exception e) {
-			System.out.println(e);
 			assertTrue(false);
 		}
+	}
+	
+	@Test
+	void testWebJoin() throws Exception {
+	    try {
+	        System.out.println("trying");
+	        String payload = """
+	                {"actionType": "ATTENDANCE", "player": "p1", "present": true}
+	                """;
+
+	        ResultActions ra = mvc.perform(MockMvcRequestBuilders.post("/")
+	                .contentType(MediaType.APPLICATION_JSON)
+	                .content(payload)
+	                .accept(MediaType.APPLICATION_JSON))
+	                .andDo(print())
+	                .andExpect(status().isOk());
+	        //above code will throw error if not successful
+	        assertTrue(true);
+	    } catch (Exception e) {
+	        assertTrue(false);
+	    }
+	}
+	
+	@Test
+	void testWebJoinWrongType() throws Exception {
+	    try {
+	        System.out.println("trying");
+	        String payload = """
+	                {"actionType": "PLAY", "player": "p1", "present": true}
+	                """;
+
+	        ResultActions ra = mvc.perform(MockMvcRequestBuilders.post("/")
+	                .contentType(MediaType.APPLICATION_JSON)
+	                .content(payload)
+	                .accept(MediaType.APPLICATION_JSON))
+	                .andDo(print())
+	                .andExpect(status().isOk());
+	        //above code will throw error if not successful
+	        //it is designed to throw an error
+	        assertTrue(false);
+	    } catch (Exception e) {
+	        assertTrue(true);
+	    }
 	}
 
 }
