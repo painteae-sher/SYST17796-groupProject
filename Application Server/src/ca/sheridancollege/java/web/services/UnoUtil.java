@@ -1,13 +1,12 @@
 package ca.sheridancollege.java.web.services;
 
-import ca.sheridancollege.java.game.UnoGame;
 import java.util.List;
 
-import ca.sheridancollege.java.models.Card;
+import ca.sheridancollege.java.game.UnoGame;
 import ca.sheridancollege.java.models.Player;
 import ca.sheridancollege.java.models.UnoCard;
+import ca.sheridancollege.java.models.UnoColor;
 import ca.sheridancollege.java.models.UnoPlayer;
-import org.springframework.beans.factory.annotation.Autowired;
 
 public class UnoUtil {
     
@@ -39,7 +38,7 @@ public class UnoUtil {
 	//TODO: add parameters
 	public static boolean pickupCard(String username) { //draw a card
 		//TODO: finish method
-                return game.pickupCard(username);
+                return (game.pickupCard(username) && game.passTurn(username));
 	}
 	
 	//TODO: add parameters
@@ -124,5 +123,13 @@ public class UnoUtil {
 			return player.getName();
 		}
 		else return null;
+	}
+	
+	public static boolean hasCard(String player, UnoCard card) {
+		return UnoUtil.getPlayer(player).hasCard(card);
+	}
+	
+	public static UnoColor getCurrentColor() {
+		return game.getCurrentColor();
 	}
 }
