@@ -47,7 +47,6 @@ public class RequestValidator {
 			actionPlayerExists(action) &&
 			action.getPlayer().equals(UnoUtil.getActivePlayer()) &&
 			UnoUtil.hasCard(action.getPlayer(), action.getCard())) {
-			System.out.println("player has card");
 			if((
 					UnoUtil.getTopCard().getSymbol() == action.getCard().getSymbol() || 
 					UnoUtil.getTopCard().getColor() == action.getCard().getColor() ||
